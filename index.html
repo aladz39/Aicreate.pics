@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10111b">
+  <meta name="description" content="AICreate Pics — private image, PDF and document tools processed in your browser.">
+  <title>AICreate Pics — Image & Document Tools</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0c13;--panel:#131522;--panel2:#191c2c;--line:rgba(255,255,255,.09);--muted:#9ba1b8;--text:#f5f6ff;--purple:#9275ff;--cyan:#53d9e8;--good:#62d6a5;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,rgba(108,78,220,.18),transparent 35%),radial-gradient(ellipse at 95% 25%,rgba(48,173,194,.10),transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.6px;font-size:20px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.5px;font-weight:700;margin-top:-3px}.logo{width:42px;height:42px;flex:none}
+    .header-right{display:flex;align-items:center;gap:12px}.privacy{display:flex;align-items:center;gap:7px;color:#b6f5da;font-size:12px;background:rgba(61,195,139,.09);border:1px solid rgba(98,214,165,.2);padding:8px 12px;border-radius:99px}
+    .hero{text-align:center;padding:68px 0 42px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#c8bbff;background:rgba(146,117,255,.1);border:1px solid rgba(146,117,255,.22);padding:7px 13px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.4px}
+    h1{font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-3px;margin:20px 0 15px;font-weight:850}.gradient{background:linear-gradient(100deg,#b9a7ff 5%,#7ddce9 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:16px}.hero-note{margin-top:20px;color:#c7c9d8;font-size:12px}
+    .tools{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:50px}.tool{background:linear-gradient(145deg,rgba(26,29,46,.96),rgba(17,19,31,.96));border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 18px 60px rgba(0,0,0,.18);min-width:0}
+    .tool-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}.tool-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(146,117,255,.22),rgba(83,217,232,.12));border:1px solid rgba(173,157,255,.18)}.tool-icon svg{width:23px;height:23px}.tool h2{font-size:19px;margin:0;letter-spacing:-.5px}.tool-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+    .drop{border:1px dashed rgba(173,177,207,.32);background:rgba(255,255,255,.018);border-radius:17px;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;transition:.2s;cursor:pointer}.drop:hover,.drop.drag{border-color:var(--purple);background:rgba(146,117,255,.07)}.drop svg{width:31px;height:31px;color:#b5a5ff;margin-bottom:9px}.drop strong{font-size:14px}.drop span{font-size:11px;color:var(--muted);margin-top:4px}.drop input{display:none}
+    .file-row{display:none;align-items:center;gap:10px;padding:10px 12px;margin-top:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px}.file-row.show{display:flex}.file-thumb{width:42px;height:42px;object-fit:cover;border-radius:8px;background:#24263a}.file-meta{min-width:0;flex:1}.file-meta b{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-meta small{color:var(--muted);font-size:10px}.remove{border:0;background:transparent;color:#aeb2c7;font-size:20px;padding:3px 7px}
+    .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.field label{display:block;color:#b9bdd0;font-size:11px;font-weight:700;margin:0 0 7px}.field select,.field input{width:100%;background:#0f111c;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none}.field select:focus,.field input:focus{border-color:var(--purple)}
+    .btn{border:0;border-radius:12px;padding:12px 16px;font-weight:750;font-size:13px;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn-primary{background:linear-gradient(100deg,#8d70f5,#5bc9dc);color:#090b14}.btn-secondary{background:#24273a;color:#e5e7f5;border:1px solid var(--line)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.action{width:100%;margin-top:14px}.hint{color:var(--muted);font-size:11px;margin:10px 0 0;min-height:17px}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.preset{border:1px solid var(--line);border-radius:12px;background:#10121e;color:#dfe1f2;padding:10px 5px;text-align:center;font-weight:750;font-size:12px}.preset span{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}.preset.active{border-color:#9076ff;background:rgba(146,117,255,.13);color:#d9d0ff}
+    .custom-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.preview{display:none;margin-top:14px;padding:12px;background:#0e101a;border:1px solid var(--line);border-radius:14px}.preview.show{display:block}.preview img{display:block;max-width:100%;max-height:230px;object-fit:contain;margin:auto;border-radius:8px}.preview-label{font-size:10px;color:var(--muted);margin-bottom:8px}
+    .bottom{border-top:1px solid var(--line);padding:23px 0 30px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.bottom strong{color:#dfe1f2}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#20243a;color:white;border:1px solid var(--line);padding:11px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 12px 35px #0008;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:760px){.tools{grid-template-columns:1fr}.hero{padding:50px 0 32px}h1{letter-spacing:-2px}.tool{padding:18px}.privacy{font-size:10px;padding:7px 9px}.brand{font-size:18px}}
+    @media(max-width:390px){.wrap{width:calc(100% - 24px)}.controls{grid-template-columns:1fr}.hero p{font-size:14px}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="AICreate Pics home">
+      <svg class="logo" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="5" y1="4" x2="43" y2="44"><stop stop-color="#B49BFF"/><stop offset="1" stop-color="#54D8E7"/></linearGradient></defs>
+        <rect x="2" y="2" width="44" height="44" rx="15" fill="#1B1D31" stroke="url(#lg)" stroke-width="1.5"/>
+        <path d="M12 31.5 21.8 12l9.8 19.5M16.1 24h11.4" stroke="url(#lg)" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m33.7 14 .9 2.7 2.7.9-2.7.9-.9 2.7-.9-2.7-2.7-.9 2.7-.9.9-2.7Z" fill="#BDAAFF"/>
+        <path d="M31 28.5h5.5" stroke="#61D8E5" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>AICreate <small>PICS STUDIO</small></span>
+    </a>
+    <div class="header-right"><span class="privacy"><span>●</span> 100% On-device</span></div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">✦ SIMPLE · PRIVATE · FAST</span>
+      <h1>Your images.<br><span class="gradient">Your creativity.</span></h1>
+      <p>Convert images, create PDFs, render PDF pages and work with DOCX files. Your documents stay on your device — no file uploads or cloud processing.</p>
+      <div class="hero-note">✧ Free tools · Your files are processed locally · PDF / DOCX engines load from CDN on first use</div>
+    </section>
+
+    <section class="tools" aria-label="Image and document tools">
+      <article class="tool">
+        <div class="tool-head">
+          <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></div>
+          <div><h2>Image Converter</h2><p>Change image format instantly</p></div>
+        </div>
+        <label class="drop" id="convertDrop" for="convertFile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+          <strong>Choose an image</strong><span>or drag and drop it here · JPG, PNG, WEBP</span>
+          <input id="convertFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp">
+        </label>
+        <div class="file-row" id="convertInfo"><img class="file-thumb" id="convertThumb" alt=""><div class="file-meta"><b id="convertName"></b><small id="convertSize"></small></div><button class="remove" id="convertRemove" aria-label="Remove image">×</button></div>
+        <div class="controls">
+          <div class="field"><label for="format">OUTPUT FORMAT</label><select id="format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select></div>
+          <div class="field"><label for="quality">QUALITY (JPG / WEBP)</label><select id="quality"><option value="0.92">High · 92%</option><option value="0.8">Balanced · 80%</option><option value="0.65">Smaller · 65%</option></select></div>
+        </div>
+        <button class="btn btn-primary action" id="convertBtn" disabled>Convert & Download <span>↗</span></button>
+        <p class="hint" id="convertHint">Your original image is never changed.</p>
+      </article>
+
+      <article class="tool">
+        <div class="tool-head">
+          <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><path d="M8 8h8v8H8z"/></svg></div>
+          <div><h2>Image Resizer</h2><p>Resize and crop to your perfect ratio</p></div>
+        </div>
+        <label class="drop" id="resizeDrop" for="resizeFile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15 9 9l4 4 3-3 5 5"/></svg>
+          <strong>Choose an image</strong><span>or drag and drop it here · JPG, PNG, WEBP</span>
+          <input id="resizeFile" type="file" accept="image/*">
+        </label>
+        <div class="file-row" id="resizeInfo"><img class="file-thumb" id="resizeThumb" alt=""><div class="file-meta"><b id="resizeName"></b><small id="resizeSize"></small></div><button class="remove" id="resizeRemove" aria-label="Remove image">×</button></div>
+        <div class="presets" id="presets">
+          <button class="preset active" data-ratio="1">1:1 <span>Square</span></button>
+          <button class="preset" data-ratio="0.5625">9:16 <span>Portrait</span></button>
+          <button class="preset" data-ratio="1.7777778">16:9 <span>Landscape</span></button>
+          <button class="preset" data-ratio="0.8">4:5 <span>Social</span></button>
+          <button class="preset" data-ratio="0.7071">A4 <span>Print ratio</span></button>
+          <button class="preset" data-ratio="0">Free <span>Custom size</span></button>
+        </div>
+        <div class="custom-row">
+          <div class="field"><label for="width">WIDTH (PX)</label><input id="width" type="number" min="1" max="12000" value="1080"></div>
+          <div class="field"><label for="height">HEIGHT (PX)</label><input id="height" type="number" min="1" max="12000" value="1080"></div>
+        </div>
+        <div class="field" style="margin-top:11px"><label for="fit">HOW TO FIT IMAGE</label><select id="fit"><option value="cover">Crop to fill (cover)</option><option value="contain">Fit whole image (contain)</option></select></div>
+        <div class="preview" id="resizePreview"><div class="preview-label">LIVE PREVIEW</div><img id="previewImg" alt="Resized image preview"></div>
+        <button class="btn btn-primary action" id="resizeBtn" disabled>Resize & Download <span>↗</span></button>
+        <p class="hint" id="resizeHint">Select a ratio, then adjust the output dimensions.</p>
+      </article>
+
+      <article class="tool">
+        <div class="tool-head">
+          <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2h8l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h8"/></svg></div>
+          <div><h2>Image to PDF</h2><p>Combine multiple pictures into one PDF</p></div>
+        </div>
+        <label class="drop" for="imagePdfFiles" id="imagePdfDrop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+          <strong>Choose images</strong><span>JPG, PNG or WEBP · select multiple files</span>
+          <input id="imagePdfFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+        <div class="file-row" id="imagePdfInfo"><div class="file-meta"><b id="imagePdfName">No files selected</b><small id="imagePdfSize"></small></div><button class="remove" id="imagePdfRemove" aria-label="Remove files">×</button></div>
+        <div class="controls"><div class="field"><label for="pdfPageSize">PAGE SIZE</label><select id="pdfPageSize"><option value="a4">A4</option><option value="letter">Letter</option><option value="image">Fit to image</option></select></div><div class="field"><label for="pdfOrientation">ORIENTATION</label><select id="pdfOrientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div>
+        <button class="btn btn-primary action" id="imagePdfBtn" disabled>Create PDF <span>↗</span></button>
+        <p class="hint" id="imagePdfHint">Images are combined locally in your browser.</p>
+      </article>
+
+      <article class="tool">
+        <div class="tool-head">
+          <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div><h2>PDF to Images</h2><p>Export PDF pages as PNG or JPG</p></div>
+        </div>
+        <label class="drop" for="pdfFile" id="pdfDrop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h8l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5"/></svg>
+          <strong>Choose a PDF file</strong><span>PDF documents · processed on this device</span>
+          <input id="pdfFile" type="file" accept="application/pdf,.pdf">
+        </label>
+        <div class="file-row" id="pdfInfo"><div class="file-meta"><b id="pdfName"></b><small id="pdfSize"></small></div><button class="remove" id="pdfRemove" aria-label="Remove PDF">×</button></div>
+        <div class="controls"><div class="field"><label for="pdfImageFormat">IMAGE FORMAT</label><select id="pdfImageFormat"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option></select></div><div class="field"><label for="pdfScale">RENDER QUALITY</label><select id="pdfScale"><option value="1.5">Standard</option><option value="2">High</option><option value="3">Very high</option></select></div></div>
+        <button class="btn btn-primary action" id="pdfImageBtn" disabled>Convert PDF pages <span>↗</span></button>
+        <p class="hint" id="pdfImageHint">Each page will be downloaded as a separate image.</p>
+      </article>
+
+      <article class="tool">
+        <div class="tool-head">
+          <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/><path d="M15 18h4"/></svg></div>
+          <div><h2>Word & Text Tools</h2><p>Open DOCX documents and export a printable copy</p></div>
+        </div>
+        <label class="drop" for="docxFile" id="docxDrop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h8l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/><path d="M14 2v5h5M8 13h8M8 17h8"/></svg>
+          <strong>Choose a Word file</strong><span>DOCX only · legacy DOC is not supported</span>
+          <input id="docxFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+        </label>
+        <div class="file-row" id="docxInfo"><div class="file-meta"><b id="docxName"></b><small id="docxSize"></small></div><button class="remove" id="docxRemove" aria-label="Remove Word file">×</button></div>
+        <div class="controls"><button class="btn btn-secondary" id="docxTextBtn" disabled>Download TXT</button><button class="btn btn-secondary" id="docxPrintBtn" disabled>Print / Save PDF</button></div>
+        <p class="hint" id="docxHint">DOCX is read locally. Use your browser's print dialog to save as PDF.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="wrap bottom"><span><strong>AICreate Pics</strong> · Make images work for you.</span><span>Private by design. Processed locally in your browser.</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Conversion engines run in the browser. The first visit needs internet to load these libraries. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.9.0/mammoth.browser.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let convertImage = null, resizeImage = null, convertURL = null, resizeURL = null;
+  const showToast = message => { const t=$('toast'); t.textContent=message; t.classList.add('show'); clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>t.classList.remove('show'),2600); };
+  const bytes = n => n < 1024*1024 ? (n/1024).toFixed(0)+' KB' : (n/1024/1024).toFixed(2)+' MB';
+  const loadImage = file => new Promise((resolve,reject) => {
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>resolve({img,url}); img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('This image could not be opened.'));}; img.src=url;
+  });
+  const downloadBlob = (blob,name) => { const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500); };
+  const safeName = name => name.replace(/\.[^.]+$/,'').replace(/[^\w\-]+/g,'_').slice(0,80) || 'aicreate-image';
+  const setupDrop = (dropId,inputId,handler) => {
+    const drop=$(dropId), input=$(inputId);
+    ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('drag');}));
+    ['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('drag');}));
+    drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0];if(f)handler(f);});
+    input.addEventListener('change',()=>{if(input.files[0])handler(input.files[0]);input.value='';});
+  };
+  const isImage = file => file && (file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name));
+  const setFileInfo = async (file,prefix) => {
+    if(!isImage(file)){showToast('Please choose a supported image file.');return null;}
+    try {
+      const result=await loadImage(file);
+      const old=prefix==='convert'?convertURL:resizeURL;if(old)URL.revokeObjectURL(old);
+      if(prefix==='convert')convertURL=result.url;else resizeURL=result.url;
+      $(prefix+'Thumb').src=result.url;$(prefix+'Name').textContent=file.name;$(prefix+'Size').textContent=bytes(file.size)+' · '+result.img.naturalWidth+' × '+result.img.naturalHeight+' px';
+      $(prefix+'Info').classList.add('show');$(prefix+'Drop').style.display='none';
+      return {file,img:result.img};
+    } catch(e){showToast(e.message);return null;}
+  };
+  const clearFile = prefix => {
+    if(prefix==='convert'){convertImage=null;if(convertURL)URL.revokeObjectURL(convertURL);convertURL=null;$('convertBtn').disabled=true;}
+    else {resizeImage=null;if(resizeURL)URL.revokeObjectURL(resizeURL);resizeURL=null;$('resizeBtn').disabled=true;$('resizePreview').classList.remove('show');}
+    $(prefix+'Info').classList.remove('show');$(prefix+'Drop').style.display='flex';
+  };
+  setupDrop('convertDrop','convertFile',async f=>{const r=await setFileInfo(f,'convert');if(r){convertImage=r.img;$('convertBtn').disabled=false;$('convertHint').textContent='Ready to convert. Your file stays on this device.';}});
+  setupDrop('resizeDrop','resizeFile',async f=>{const r=await setFileInfo(f,'resize');if(r){resizeImage=r.img;$('resizeBtn').disabled=false;updatePreview();$('resizeHint').textContent='Ready. Choose your output size and download.';}});
+  $('convertRemove').onclick=()=>clearFile('convert');$('resizeRemove').onclick=()=>clearFile('resize');
+
+  $('convertBtn').onclick=()=>{
+    if(!convertImage)return;
+    const type=$('format').value,quality=Number($('quality').value),canvas=document.createElement('canvas');
+    canvas.width=convertImage.naturalWidth;canvas.height=convertImage.naturalHeight;
+    const ctx=canvas.getContext('2d');
+    if(type==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);}
+    ctx.drawImage(convertImage,0,0);
+    canvas.toBlob(blob=>{
+      if(!blob){showToast('Conversion failed. Try another image.');return;}
+      const ext=type==='image/jpeg'?'jpg':type==='image/png'?'png':'webp';
+      downloadBlob(blob,safeName($('convertName').textContent)+'.'+ext);
+      $('convertHint').textContent='Done! Your converted image has been downloaded.';showToast('Image converted successfully.');
+    },type,type==='image/png'?undefined:quality);
+  };
+
+  let selectedRatio=1;
+  const setRatio=(ratio,button)=>{
+    selectedRatio=Number(ratio);
+    document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',b===button));
+    if(selectedRatio>0){
+      const w=Number($('width').value)||1080;
+      $('height').value=Math.max(1,Math.round(w/selectedRatio));
+    }
+    updatePreview();
+  };
+  document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>setRatio(b.dataset.ratio,b)));
+  $('width').addEventListener('input',()=>{if(selectedRatio>0)$('height').value=Math.max(1,Math.round((Number($('width').value)||1)/selectedRatio));updatePreview();});
+  $('height').addEventListener('input',()=>{if(selectedRatio>0)$('width').value=Math.max(1,Math.round((Number($('height').value)||1)*selectedRatio));updatePreview();});
+  $('fit').addEventListener('change',updatePreview);
+  function dimensions(){const w=Math.round(Number($('width').value)),h=Math.round(Number($('height').value));if(!Number.isFinite(w)||!Number.isFinite(h)||w<1||h<1||w>12000||h>12000)throw new Error('Enter dimensions between 1 and 12,000 pixels.');return {w,h};}
+  function drawResized(canvas,img,w,h,fit){
+    canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
+    if(fit==='contain'){
+      const scale=Math.min(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*scale,dh=img.naturalHeight*scale;
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+    } else {
+      const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight),sw=w/scale,sh=h/scale,sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;
+      ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+    }
+  }
+  function updatePreview(){
+    if(!resizeImage)return;
+    try{const {w,h}=dimensions(),c=document.createElement('canvas');drawResized(c,resizeImage,Math.min(w,900),Math.min(h,900),$('fit').value);$('previewImg').src=c.toDataURL('image/jpeg',.78);$('resizePreview').classList.add('show');}
+    catch(e){$('resizePreview').classList.remove('show');}
+  }
+  $('resizeBtn').onclick=()=>{
+    if(!resizeImage)return;
+    try{
+      const {w,h}=dimensions(),canvas=document.createElement('canvas');drawResized(canvas,resizeImage,w,h,$('fit').value);
+      canvas.toBlob(blob=>{if(!blob){showToast('Could not create the resized image.');return;}downloadBlob(blob,safeName($('resizeName').textContent)+'-'+w+'x'+h+'.png');$('resizeHint').textContent='Done! Your resized image has been downloaded.';showToast('Image resized successfully.');},'image/png');
+    }catch(e){showToast(e.message);}
+  };
+
+
+  // Image collection -> multi-page PDF (all processing stays in this browser).
+  let imagePdfFiles=[];
+  $('imagePdfFiles').addEventListener('change',()=>{
+    imagePdfFiles=Array.from($('imagePdfFiles').files||[]).filter(f=>f.type.startsWith('image/'));
+    $('imagePdfInfo').classList.toggle('show',imagePdfFiles.length>0);
+    $('imagePdfDrop').style.display=imagePdfFiles.length?'none':'flex';
+    $('imagePdfName').textContent=imagePdfFiles.length+' image(s) selected';
+    $('imagePdfSize').textContent=imagePdfFiles.length?imagePdfFiles.map(f=>f.name).join(', ').slice(0,130):'';
+    $('imagePdfBtn').disabled=!imagePdfFiles.length;
+  });
+  $('imagePdfRemove').onclick=()=>{imagePdfFiles=[];$('imagePdfFiles').value='';$('imagePdfInfo').classList.remove('show');$('imagePdfDrop').style.display='flex';$('imagePdfBtn').disabled=true;};
+  const fileAsDataURL=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
+  $('imagePdfBtn').onclick=async()=>{
+    if(!imagePdfFiles.length)return;
+    if(!window.jspdf?.jsPDF){showToast('PDF engine did not load. Connect to the internet and refresh.');return;}
+    try{
+      const {jsPDF}=window.jspdf, size=$('pdfPageSize').value, orientation=$('pdfOrientation').value;
+      let pdf=null;
+      for(let i=0;i<imagePdfFiles.length;i++){
+        const f=imagePdfFiles[i], data=await fileAsDataURL(f), im=new Image();
+        await new Promise((res,rej)=>{im.onload=res;im.onerror=rej;im.src=data;});
+        const isLandscape=im.naturalWidth>im.naturalHeight;
+        const pageOrientation=size==='image'?(isLandscape?'landscape':'portrait'):orientation;
+        const dims=size==='a4'?[210,297]:size==='letter'?[215.9,279.4]:[im.naturalWidth*0.264583,im.naturalHeight*0.264583];
+        const pw=pageOrientation==='landscape'?Math.max(...dims):Math.min(...dims), ph=pageOrientation==='landscape'?Math.min(...dims):Math.max(...dims);
+        if(!pdf)pdf=new jsPDF({orientation:pageOrientation,unit:'mm',format:size==='image'?[pw,ph]:size});
+        else pdf.addPage(size==='image'?[pw,ph]:size,pageOrientation);
+        const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
+        const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(im,0,0);
+        const jpg=c.toDataURL('image/jpeg',.94), margin=size==='image'?0:8, maxW=pw-margin*2,maxH=ph-margin*2,scale=Math.min(maxW/im.naturalWidth,maxH/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;
+        pdf.addImage(jpg,'JPEG',(pw-w)/2,(ph-h)/2,w,h);
+        $('imagePdfHint').textContent='Adding image '+(i+1)+' of '+imagePdfFiles.length+'…';
+      }
+      pdf.save('aicreate-images.pdf');$('imagePdfHint').textContent='PDF created successfully.';showToast('Your PDF is ready.');
+    }catch(e){console.error(e);showToast('Could not create PDF. Try smaller images.');}
+  };
+
+  // PDF pages -> PNG/JPG using PDF.js. The PDF itself is never uploaded.
+  let selectedPDF=null;
+  $('pdfFile').addEventListener('change',()=>{selectedPDF=$('pdfFile').files[0]||null;$('pdfInfo').classList.toggle('show',!!selectedPDF);$('pdfDrop').style.display=selectedPDF?'none':'flex';$('pdfName').textContent=selectedPDF?.name||'';$('pdfSize').textContent=selectedPDF?bytes(selectedPDF.size):'';$('pdfImageBtn').disabled=!selectedPDF;});
+  const clearPDF=()=>{selectedPDF=null;$('pdfFile').value='';$('pdfInfo').classList.remove('show');$('pdfDrop').style.display='flex';$('pdfImageBtn').disabled=true;};
+  $('pdfRemove').onclick=clearPDF;
+  $('pdfImageBtn').onclick=async()=>{
+    if(!selectedPDF)return;
+    if(!window.pdfjsLib){showToast('PDF engine did not load. Connect to the internet and refresh.');return;}
+    try{
+      pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const data=await selectedPDF.arrayBuffer(), doc=await pdfjsLib.getDocument({data}).promise;
+      const mime=$('pdfImageFormat').value, scale=Number($('pdfScale').value), ext=mime==='image/png'?'png':'jpg';
+      for(let n=1;n<=doc.numPages;n++){
+        $('pdfImageHint').textContent='Rendering page '+n+' of '+doc.numPages+'…';
+        const page=await doc.getPage(n), viewport=page.getViewport({scale}), canvas=document.createElement('canvas');
+        canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+        await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,.93));
+        downloadBlob(blob,safeName(selectedPDF.name)+'-page-'+n+'.'+ext);
+        await new Promise(resolve=>setTimeout(resolve,180));
+      }
+      $('pdfImageHint').textContent=doc.numPages+' page(s) exported.';showToast('PDF pages converted to images.');
+    }catch(e){console.error(e);showToast('Could not read this PDF.');}
+  };
+
+  // DOCX -> HTML via Mammoth, then plain text download or browser print-to-PDF.
+  let docxHTML='',docxText='',docxOriginalName='document';
+  $('docxFile').addEventListener('change',async()=>{
+    const f=$('docxFile').files[0];if(!f)return;
+    if(!window.mammoth){showToast('Word engine did not load. Connect to the internet and refresh.');return;}
+    try{
+      const result=await mammoth.convertToHtml({arrayBuffer:await f.arrayBuffer()});docxHTML=result.value;
+      const holder=document.createElement('div');holder.innerHTML=docxHTML;docxText=holder.innerText||holder.textContent||'';
+      docxOriginalName=safeName(f.name);$('docxName').textContent=f.name;$('docxSize').textContent=bytes(f.size)+' · DOCX';$('docxInfo').classList.add('show');$('docxDrop').style.display='none';
+      $('docxTextBtn').disabled=false;$('docxPrintBtn').disabled=false;$('docxHint').textContent='Document loaded. Formatting is converted to a clean HTML layout.';
+      if(result.messages?.length) $('docxHint').textContent+=' Some advanced Word formatting may not be preserved.';
+    }catch(e){console.error(e);showToast('Could not read this DOCX file.');}
+  });
+  const clearDocx=()=>{docxHTML='';docxText='';$('docxFile').value='';$('docxInfo').classList.remove('show');$('docxDrop').style.display='flex';$('docxTextBtn').disabled=true;$('docxPrintBtn').disabled=true;};
+  $('docxRemove').onclick=clearDocx;
+  $('docxTextBtn').onclick=()=>{const blob=new Blob([docxText],{type:'text/plain;charset=utf-8'});downloadBlob(blob,docxOriginalName+'.txt');};
+  $('docxPrintBtn').onclick=()=>{
+    const w=window.open('','_blank');if(!w){showToast('Allow pop-ups to print this document.');return;}
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+docxOriginalName+'</title><style>body{font:14px/1.7 Arial,sans-serif;max-width:850px;margin:40px auto;padding:0 24px;color:#222}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%}td,th{border:1px solid #aaa;padding:6px}h1,h2,h3{break-after:avoid}</style></head><body>'+docxHTML+'</body></html>');
+    w.document.close();w.focus();setTimeout(()=>w.print(),500);
+  };
+
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  }
+})();
+</script>
+</body>
+</html>
