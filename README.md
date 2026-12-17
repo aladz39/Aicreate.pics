@@ -1,2 +1,0 @@
-# Aicreate.pics
-Create pics
